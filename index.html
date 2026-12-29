@@ -3346,6 +3346,11 @@ const FLOATING_FULL_DESIGN_TITLES = new Set([
   'Manhattan Landing Page - Old Design Version',
   'Quishas Kitchenette Restaurant - Landing Page'
 ]);
+function showFloatingFullDesign(project) {
+  if (!project || !project.image) return;
+  floatingFullDesignButton.dataset.fullDesign = project.t;
+  floatingFullDesignButton.hidden = false;
+}
 function openLightbox(html) {
   floatingFullDesignButton.hidden = true;
   floatingFullDesignButton.removeAttribute('data-full-design');
@@ -3414,7 +3419,7 @@ lightboxBody.addEventListener('click', e => {
   const panel = document.getElementById('csPanel'); const chev = document.getElementById('csChev'); const label = document.getElementById('csToggleLabel'); if (!panel) return;
   const isOpen = btn.getAttribute('aria-expanded') === 'true';
   if (isOpen) { panel.style.height = panel.scrollHeight + 'px'; void panel.offsetHeight; panel.style.height = '0px'; btn.setAttribute('aria-expanded', 'false'); if (chev) chev.style.transform = ''; if (label) label.textContent = 'View case study'; floatingFullDesignButton.hidden = true; floatingFullDesignButton.removeAttribute('data-full-design'); }
-  else { panel.style.height = panel.scrollHeight + 'px'; btn.setAttribute('aria-expanded', 'true'); if (chev) chev.style.transform = 'rotate(180deg)'; if (label) label.textContent = 'Hide case study'; const title = lightboxBody.querySelector('h2')?.textContent.trim(); if (title && FLOATING_FULL_DESIGN_TITLES.has(title)) { floatingFullDesignButton.dataset.fullDesign = title; floatingFullDesignButton.hidden = false; } const onEnd = ev => { if (ev.propertyName !== 'height') return; panel.removeEventListener('transitionend', onEnd); if (btn.getAttribute('aria-expanded') === 'true') panel.style.height = 'auto'; }; panel.addEventListener('transitionend', onEnd); }
+  else { panel.style.height = panel.scrollHeight + 'px'; btn.setAttribute('aria-expanded', 'true'); if (chev) chev.style.transform = 'rotate(180deg)'; if (label) label.textContent = 'Hide case study'; const title = lightboxBody.querySelector('h2')?.textContent.trim(); if (title && FLOATING_FULL_DESIGN_TITLES.has(title)) showFloatingFullDesign(PROJECTS.find(project => project.t === title)); const onEnd = ev => { if (ev.propertyName !== 'height') return; panel.removeEventListener('transitionend', onEnd); if (btn.getAttribute('aria-expanded') === 'true') panel.style.height = 'auto'; }; panel.addEventListener('transitionend', onEnd); }
 });
 lightboxBody.addEventListener('click', e => { const btn = e.target.closest('[data-full-case-study]'); if (!btn) return; const title = btn.dataset.fullCaseStudy; const p = PROJECTS.find(pp => pp.t === title) || SHOWCASE.find(s => s.t === title); if (!p) return; openLightbox(makeFullCaseStudyView(p)); if (p.c === 'web' && p.url) { floatingLiveWebsiteLink.href = p.url; floatingLiveWebsiteLink.hidden = false; } });
 lightboxBody.addEventListener('click', e => { const btn = e.target.closest('[data-full-design]'); if (!btn) return; e.preventDefault(); const project = PROJECTS.find(p => p.t === btn.dataset.fullDesign); if (!project || !project.image) return; openFullDesign(project); });
@@ -3429,7 +3434,11 @@ document.getElementById('projectGrid').addEventListener('click', e => {
   if (live) { e.preventDefault(); const card = live.closest('[data-project]'); const project = PROJECTS.find(p => p.t === card.dataset.project); if (project && project.url) window.open(project.url, '_blank', 'noopener,noreferrer'); return; }
   const card = e.target.closest('[data-project]'); if (!card) return;
   const project = PROJECTS.find(p => p.t === card.dataset.project); if (!project) return;
-  if (project.c === 'web') openLightbox(makeWebPreview(project)); else openLightbox(makePreview(project));
+  if (project.c === 'web') openLightbox(makeWebPreview(project));
+  else {
+    openLightbox(makePreview(project));
+    if (project.c === 'uiux' && !CASE_STUDIES[project.t]) showFloatingFullDesign(project);
+  }
 });
 document.getElementById('projectGrid').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; if (e.target.closest('[data-view-full]')) return; const card = e.target.closest('[data-project]'); if (!card) return; e.preventDefault(); card.click(); });
 
