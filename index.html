@@ -378,13 +378,14 @@
   @keyframes fadeUp { 0% { opacity: 0; transform: translateY(14px); } 100% { opacity: 1; transform: translateY(0); } }
   @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
   @keyframes pulseSoft { 0%,100% { opacity:.55; transform: scale(1);} 50% { opacity:1; transform: scale(1.4);} }
-  @keyframes vScrollUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+  @keyframes aiOrbit { to { transform: rotate(360deg); } }
+  @keyframes aiOrbitCounter { to { transform: rotate(-360deg); } }
 
   .view-enter { animation: viewIn .3s var(--ease) both; }
 
   .marquee { animation: marquee 42s linear infinite; }
 
-  html.anim-paused .marquee, html.anim-paused .v-track { animation-play-state: paused !important; }
+  html.anim-paused .marquee { animation-play-state: paused !important; }
 
   .nav-item { position: relative; display: flex; align-items: center; gap: .7rem; width: 100%; padding: .6rem .75rem; border-radius: .5rem; font-size: .875rem; font-weight: 600; color: rgb(var(--muted)); transition: color .2s var(--ease), background-color .2s var(--ease), transform .2s var(--ease); }
   .nav-item:hover { color: rgb(var(--ink)); background: rgb(var(--line) / .06); transform: translateX(2px); }
@@ -418,7 +419,7 @@
   .uiux-body { display: flex; flex: 1 1 auto; flex-direction: column; padding: 1.25rem; }
 
   .v-carousel { position: relative; overflow: hidden; mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%); -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 8%, #000 92%, transparent 100%); }
-  .v-track { display: flex; flex-direction: column; animation: vScrollUp 26s linear infinite; will-change: transform; }
+  .v-track { display: flex; flex-direction: column; }
 
   .faq-panel { height: 0; overflow: hidden; transition: height .35s var(--ease); }
   .faq-item.open .faq-chev { transform: rotate(180deg); }
@@ -435,6 +436,20 @@
 
   .live-dot { width: 6px; height: 6px; border-radius: 50%; background: #10B981; animation: pulseSoft 2s ease-in-out infinite; }
 
+  .ai-orbit { position: relative; width: min(176px, 100%); height: 164px; flex: 0 0 auto; margin: auto; }
+  .ai-orbit::before { content: ''; position: absolute; inset: 18px 22px; border: 1px dashed rgb(var(--line) / .16); border-radius: 50%; }
+  .ai-orbit-track { position: absolute; inset: 0; animation: aiOrbit 32s linear infinite; }
+  .ai-orbit-position { position: absolute; top: 50%; left: 50%; z-index: 1; transform: translate(-50%, -50%) translate(var(--orbit-x), var(--orbit-y)); }
+  .ai-orbit-position:nth-child(1) { --orbit-x: 0px; --orbit-y: -57px; }
+  .ai-orbit-position:nth-child(2) { --orbit-x: 54px; --orbit-y: -18px; }
+  .ai-orbit-position:nth-child(3) { --orbit-x: 33px; --orbit-y: 47px; }
+  .ai-orbit-position:nth-child(4) { --orbit-x: -33px; --orbit-y: 47px; }
+  .ai-orbit-position:nth-child(5) { --orbit-x: -54px; --orbit-y: -18px; }
+  .ai-orbit-tool { display: flex; width: 64px; flex-direction: column; align-items: center; gap: 4px; animation: aiOrbitCounter 32s linear infinite; }
+  .ai-orbit-logo { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgb(var(--line) / .1); border-radius: 50%; background: #fff; box-shadow: 0 3px 10px rgb(0 0 0 / .1); }
+  .ai-orbit-logo img { display: block; width: 20px; height: 20px; object-fit: contain; }
+  .ai-orbit-label { max-width: 64px; color: rgb(var(--ink) / .72); font-size: 8px; font-weight: 800; line-height: 1.1; text-align: center; white-space: nowrap; }
+  .ai-orbit-center { position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; width: 42px; height: 42px; place-items: center; transform: translate(-50%, -50%); border: 1px solid rgb(var(--line) / .08); border-radius: 50%; background: rgb(var(--card)); color: #FF6B2C; box-shadow: 0 6px 18px rgb(0 0 0 / .12); }
   .work-ticket { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 12px; align-items: start; padding: 14px; border-radius: .625rem; background: rgb(var(--line) / .035); border: 0; }
   html.dark .work-ticket { background: rgb(var(--line) / .05); }
   .wt-icon { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; color: #fff; flex-shrink: 0; }
@@ -558,7 +573,6 @@
     .lightbox-close { width: 44px; height: 44px; top: 10px; right: 10px; }
     .testi-action { width: 42px; height: 42px; }
     .marquee { animation-duration: 55s; }
-    .v-track { animation-duration: 38s; }
     #mobileTopBar { top: max(12px, env(safe-area-inset-top, 12px)); background: rgb(var(--card) / .98); box-shadow: 0 4px 22px -10px rgb(var(--line) / .18); padding-left: max(1rem, env(safe-area-inset-left)); padding-right: max(1rem, env(safe-area-inset-right)); }
     body { padding-bottom: env(safe-area-inset-bottom, 0); }
     #sidebar { width: min(320px, 88vw); -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
@@ -876,7 +890,7 @@
         <a href="#projects" data-nav="projects" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>Projects</a>
         <a href="#services" data-nav="services" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7V5.5A2.5 2.5 0 0 1 11 3h2a2.5 2.5 0 0 1 2.5 2.5V7"/></svg></span>Services</a>
         <a href="#showcase" data-nav="showcase" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg></span>Showcase</a>
-        <a href="#itsupport" data-nav="itsupport" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>IT Support</a>
+        <!-- <a href="#itsupport" data-nav="itsupport" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>IT Support</a> -->
         <a href="#testimonials" data-nav="testimonials" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/><path d="M8 9h8M8 13h5"/></svg></span>Testimonials</a>
         <a href="#about" data-nav="about" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>About</a>
         <a href="#contact" data-nav="contact" class="nav-item"><span class="nav-ico"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.3"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg></span>FAQs / Contact</a>
@@ -914,11 +928,11 @@
               Design. Develop.<br class="hidden sm:block" />
               <span class="relative inline-block"><span class="text-brand-500">Support.</span><svg class="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 200 8" fill="none" aria-hidden="true"><path d="M2 5.5C50 1 150 1 198 5.5" stroke="#FF6B2C" stroke-width="2.5" stroke-linecap="round" opacity=".35"/></svg></span>
             </h1>
-            <p data-anim class="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">I'm a UI/UX Designer and Web Developer with hands-on IT Support experience. I turn ideas into interfaces, interfaces into working products, and keep the systems people rely on running smoothly — all in one place.</p>
+            <p data-anim class="mt-5 max-w-2xl text-[15px] leading-relaxed text-muted">I’m a UI/UX Designer and Web Developer who helps businesses bring their ideas to life through thoughtful designs and functional websites and systems. From the first design to development and launch, I also stay involved after delivery to handle bug fixes, updates, and ongoing improvements — making sure everything continues to work as it should.</p>
             <div data-anim class="mt-5 flex flex-wrap items-center gap-2 text-[11px] font-bold text-muted">
               <span class="rounded-full border border-line/10 bg-card/60 px-3 py-1.5">Based in the Philippines</span>
               <span class="rounded-full border border-line/10 bg-card/60 px-3 py-1.5">13+ design projects</span>
-              <span class="rounded-full border border-line/10 bg-card/60 px-3 py-1.5">3 live systems</span>
+              <span class="rounded-full border border-line/10 bg-card/60 px-3 py-1.5">3 Live Systems Developed</span>
             </div>
           </div>
           <div class="flex flex-col items-end gap-6 shrink-0">
@@ -963,15 +977,22 @@
           </article>
           <article data-anim class="bento group p-5 flex flex-col">
             <div class="flex items-center gap-3"><span class="card-ico hover-icon"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span><h3 class="text-base font-extrabold tracking-tight">About</h3></div>
-            <p class="mt-3 text-[13px] leading-relaxed text-muted">A versatile designer-developer who also speaks "IT support". I care about clarity, accessibility and solutions that actually get used.</p>
+            <p class="mt-3 text-[13px] leading-relaxed text-muted">A versatile designer-developer who takes ideas from concept to launch and beyond. I focus on clear, accessible designs, functional solutions, and reliable post-launch support to keep every project running smoothly.</p>
             <div class="flex-1" aria-hidden="true"></div>
             <button data-goto="about" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-ink transition-colors hover:text-brand-500 self-start">More about me <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
           </article>
           <article data-anim class="bento group p-5 flex flex-col">
-            <div class="flex items-center gap-3"><span class="card-ico hover-icon"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span><h3 class="text-base font-extrabold tracking-tight">IT Support</h3></div>
-            <ul class="mt-3 divide-y divide-line/10" id="miniItSupport"></ul>
-            <div class="flex-1" aria-hidden="true"></div>
-            <button data-goto="itsupport" class="mt-4 inline-flex items-center gap-1.5 text-xs font-bold text-ink transition-colors hover:text-brand-500 self-start">See what I handle <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+            <div class="flex items-center gap-3"><span class="card-ico hover-icon"><svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg></span><h3 class="text-base font-extrabold tracking-tight">AI-Assisted Development</h3></div>
+            <div class="ai-orbit" role="img" aria-label="AI tools used: DeepSeek Harness, Claude AI, Gemini, Stitch, and Lovable">
+              <div class="ai-orbit-center" aria-hidden="true"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2M20 14h2M15 13v2M9 13v2"/></svg></div>
+              <div class="ai-orbit-track" aria-hidden="true">
+                <div class="ai-orbit-position"><div class="ai-orbit-tool"><span class="ai-orbit-logo"><img src="https://cdn.simpleicons.org/deepseek" alt="" loading="lazy" decoding="async" /></span><span class="ai-orbit-label">DeepSeek Harness</span></div></div>
+                <div class="ai-orbit-position"><div class="ai-orbit-tool"><span class="ai-orbit-logo"><img src="https://cdn.simpleicons.org/claude" alt="" loading="lazy" decoding="async" /></span><span class="ai-orbit-label">Claude AI</span></div></div>
+                <div class="ai-orbit-position"><div class="ai-orbit-tool"><span class="ai-orbit-logo"><img src="https://cdn.simpleicons.org/googlegemini" alt="" loading="lazy" decoding="async" /></span><span class="ai-orbit-label">Gemini</span></div></div>
+                <div class="ai-orbit-position"><div class="ai-orbit-tool"><span class="ai-orbit-logo"><img src="https://www.google.com/s2/favicons?domain=stitch.google.com&sz=128" alt="" loading="lazy" decoding="async" /></span><span class="ai-orbit-label">Stitch</span></div></div>
+                <div class="ai-orbit-position"><div class="ai-orbit-tool"><span class="ai-orbit-logo"><img src="https://www.google.com/s2/favicons?domain=lovable.dev&sz=128" alt="" loading="lazy" decoding="async" /></span><span class="ai-orbit-label">Lovable</span></div></div>
+              </div>
+            </div>
           </article>
           <article data-anim class="bento group p-5 sm:col-span-2 xl:col-span-2">
             <div class="flex items-start justify-between gap-3">
@@ -1124,13 +1145,13 @@
           <div data-anim class="bento p-6 lg:col-span-2">
             <h2 class="text-lg font-extrabold tracking-tight">The short version</h2>
             <div class="mt-4 space-y-4 text-[14px] leading-relaxed text-muted">
-              <p>I work at the intersection of <strong class="text-ink">creativity, development and technical problem-solving</strong>. UI/UX design lets me focus on what people actually need. Web development lets me turn those concepts into functional products. IT support keeps me grounded in the reality of how technology behaves once real users get their hands on it.</p>
-              <p>Rather than presenting these as separate identities, I've built one portfolio that shows how they reinforce each other — from designing the experience, to building the solution, to supporting the systems people rely on every day.</p>
+              <p>I work at the intersection of <strong>creativity, development and continuous improvement</strong>. UI/UX design lets me focus on what people actually need. Web development lets me turn those concepts into functional products. Ongoing system support keeps me involved beyond development, handling bug fixes, maintenance and improvements as real users interact with the product.</p>
+<p>Rather than presenting these as separate identities, I've built one portfolio that shows how they reinforce each other — from designing the experience, to building the solution, to keeping the systems reliable and improving them over time.</p>
             </div>
             <div class="mt-6 grid gap-3 sm:grid-cols-3">
               <div class="rounded-2xl bg-canvas p-4"><p class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Design</p><p class="mt-1.5 text-[13px] leading-relaxed text-muted">Interfaces, flows, design systems and accessible visual communication.</p></div>
               <div class="rounded-2xl bg-canvas p-4"><p class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Develop</p><p class="mt-1.5 text-[13px] leading-relaxed text-muted">Responsive frontends, backend logic and database integration.</p></div>
-              <div class="rounded-2xl bg-canvas p-4"><p class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Support</p><p class="mt-1.5 text-[13px] leading-relaxed text-muted">Application, device and network troubleshooting for end users.</p></div>
+              <div class="rounded-2xl bg-canvas p-4"><p class="text-xs font-extrabold uppercase tracking-wider text-brand-600">Support</p><p class="mt-1.5 text-[13px] leading-relaxed text-muted">Post-launch system monitoring, bug fixing, maintenance, and ongoing technical support.</p></div>
             </div>
           </div>
           <div class="space-y-4">
@@ -1340,7 +1361,6 @@ const TOOLS = [
   { n: 'MySQL', slug: 'mysql', color: '4479A1' },
   { n: 'Visual Studio Code', svgData: VSCODE_SVG, color: '007ACC' },
   { n: 'GitHub', slug: 'github', color: '181717' },
-  { n: 'AnyDesk', slug: 'anydesk', color: 'EF3E36' },
   { n: 'Notion', slug: 'notion', color: '000000' },
   { n: 'Jira', slug: 'jira', color: '0052CC' },
   { n: 'Trello', slug: 'trello', color: '0052CC' },
@@ -2886,16 +2906,15 @@ const GRADS = ['linear-gradient(135deg,#FFE7D6,#FFCFA9)','linear-gradient(135deg
 const SERVICES = [
   { n:'01', t:'UI/UX Design', ico:'pen', d:'Interface design, user flows and design systems that make complex products feel simple.', chips:['Wireframing','Prototyping','Design Systems','Usability'] },
   { n:'02', t:'Web Development', ico:'code', d:'Turning designs and requirements into responsive, functional websites and web systems.', chips:['Next.js','Laravel','Tailwind CSS','Supabase'] },
-  { n:'03', t:'Application & Software Support', ico:'app', d:'First-line technical assistance for business-critical applications used every day.', chips:['Outlook & Email Clients','Google Workspace','Excel & Word','Microsoft Teams'] },
-  { n:'04', t:'Laptop & Device Troubleshooting', ico:'laptop', d:'First-level fixes for laptops, monitors and peripherals because a broken device shouldn\'t cost a team member their whole day.', chips:['Setups','Peripherals','OS basics', 'Triage'] },
-  { n:'05', t:'Network Troubleshooting', ico:'wifi', d:'First-line connectivity checks to confirm a user is online and to escalate complex issues with the exact details Tier 2 needs.', chips:['LAN','Wi-Fi','Connectivity','Triage'] }
+  { n:'03', t:'Search Engine Optimization &nbsp;(SEO)', ico:'searchCheck', d:'Improve website visibility, strengthen search presence, and help potential customers find your business through better search optimization.', chips:['On-Page SEO','Technical SEO','Keyword Research','Google Search Console'] },
+  { n:'04', t:'Email Campaign Design', ico:'mail', d:'First-level fixes for laptops, monitors and peripherals because a broken device shouldn\'t cost a team member their whole day', chips:['Figma','Canva','HTML & CSS', 'Email Templates'] },
 ];
 
 const PROCESS = [
   { t:'Discover', d:'Understand the goal, the users and the constraints before anything is designed.' },
   { t:'Design',   d:'Wireframes, flows and high-fidelity UI — validated early, not after build.' },
   { t:'Develop',  d:'Clean, responsive implementation with accessible, maintainable code.' },
-  { t:'Support',  d:'Launch, monitor, troubleshoot and iterate based on real usage.' }
+  { t:'Support',  d:'Keep systems running smoothly through regular checks, bug fixes, and improvements as users interact with them.' }
 ];
 
 const SHOWCASE = [
@@ -2953,6 +2972,8 @@ const FAQS = [
 const ICONS = {
   pen:    '<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
   code:   '<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>',
+  searchCheck: '<circle cx="11" cy="11" r="8"/><path d="m8 11 2 2 4-4"/><path d="m21 21-4.3-4.3"/>',
+  mail:   '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
   app:    '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M7 13h5"/>',
   laptop: '<rect x="4" y="5" width="16" height="11" rx="2"/><path d="M2 19h20"/>',
   wifi:   '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>'
@@ -2982,14 +3003,14 @@ function renderProjectCarousel() {
     return `<div class="shrink-0 px-1 pb-2"><div class="flex items-center gap-3 rounded-2xl border border-line/10 bg-card/70 p-2.5 shadow-sm"><div class="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl mock-grad" style="background:${GRADS[i % GRADS.length]}">${coverSrc ? `<img src="${coverSrc}" alt="${p.t}" class="h-full w-full object-cover" loading="lazy" decoding="async" onerror="this.style.opacity='0';"/>` : `<div class="absolute inset-2 rounded-lg bg-white/85 shadow-inner"><div class="mx-1.5 mt-1 h-1 w-2/3 rounded-full bg-ink/15"></div><div class="mx-1.5 mt-1 h-1 w-1/2 rounded-full bg-ink/10"></div><div class="mx-1.5 mt-1 h-3 rounded-sm bg-brand-100"></div></div>`}</div><div class="min-w-0 flex-1"><p class="truncate text-[12px] font-extrabold text-ink">${p.t}</p><p class="mt-0.5 text-[10px] font-bold uppercase tracking-wider text-muted">${p.c === 'uiux' ? 'UI/UX' : 'Web'} · ${p.y}</p></div></div></div>`;
   };
   const html = picks.map((p, i) => slide(p, i)).join('');
-  track.innerHTML = html + html;
+  track.innerHTML = html;
 }
 
 function renderTestiCarousel() {
   const track = document.getElementById('testiCarousel');
   const slide = t => `<div class="shrink-0 px-1 pb-2"><div class="rounded-2xl border border-line/10 bg-card/70 p-3.5 shadow-sm"><div class="flex items-center gap-2.5">${testiAvatar(t, 'h-8 w-8', 'text-[10px]', 'rounded-xl')}<div class="min-w-0 flex-1"><p class="truncate text-[11.5px] font-extrabold text-ink">${t.n}</p><p class="truncate text-[10px] font-semibold text-muted">${t.r}</p></div><span class="testi-quote shrink-0" style="--t-accent:${t.accent}"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg></span></div><p class="mt-2.5 line-clamp-3 text-[11.5px] leading-relaxed text-ink/85">${t.q}</p><div class="mt-2 flex flex-wrap gap-1">${t.tags.slice(0,2).map(tag => `<span class="rounded-md bg-canvas px-1.5 py-0.5 text-[9px] font-bold text-muted">${tag}</span>`).join('')}</div></div></div>`;
   const html = TESTIMONIALS.map(slide).join('');
-  track.innerHTML = html + html;
+  track.innerHTML = html;
 }
 
 /* 9. LAZY VIEW RENDERERS */
@@ -2998,7 +3019,6 @@ const renderedViews = new Set();
 
 function renderHomeExtras() {
   document.getElementById('miniServices').innerHTML = SERVICES.map(s => `<li class="flex items-center justify-between gap-3 py-2.5"><span class="text-[13px] font-bold text-ink/85">${s.t}</span><span class="text-[11px] font-extrabold text-ink/30">${s.n}</span></li>`).join('');
-  document.getElementById('miniItSupport').innerHTML = [{ n: '01', t: 'Helpdesk & first-line support' },{ n: '02', t: 'Device & hardware basics' },{ n: '03', t: 'Network & connectivity checks' }].map(s => `<li class="flex items-center justify-between gap-3 py-2.5"><span class="text-[13px] font-semibold text-ink/85">${s.t}</span><span class="text-[11px] font-extrabold text-ink/30">${s.n}</span></li>`).join('');
   document.getElementById('workList').innerHTML = WORK.map(w => `<li><div class="work-ticket" data-active="${w.now ? 'true' : 'false'}"><span class="wt-icon" style="background:${w.accent}"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${w.ico}</svg></span><div class="wt-body"><div class="wt-head"><div class="wt-titles"><span class="wt-role">${w.role}</span>${w.now ? `<span class="wt-badge"><span class="h-1 w-1 rounded-full bg-emerald-500"></span>Active</span>` : ''}</div><span class="wt-period">${w.period}</span></div><p class="wt-meta"><span class="wt-type">${w.type}</span> · ${w.mode}</p></div></div></li>`).join('');
   document.getElementById('credentialsList').innerHTML = CREDENTIALS.map((c, i) => `<li><button type="button" class="credential-btn group/c flex w-full items-start gap-3 rounded-2xl border border-line/10 bg-canvas/70 p-3.5 text-left" data-credential="${i}" aria-label="View certificate: ${c.title}"><span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-sm" style="background:${c.accent}"><svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${c.ico}</svg></span><span class="min-w-0 flex-1"><span class="flex items-start justify-between gap-2"><span class="text-[12.5px] font-extrabold leading-snug text-ink">${c.title}</span><span class="shrink-0 text-[10px] font-extrabold text-muted">${c.year}</span></span><span class="mt-0.5 block text-[11px] font-bold" style="color:${c.accent}">${c.issuer}</span><span class="mt-1 block text-[11.5px] leading-relaxed text-muted">${c.desc}</span><span class="mt-2 inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-brand-600 opacity-0 transition-opacity duration-300 group-hover/c:opacity-100">Tap to view certificate <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M9 7h8v8"/></svg></span></span></button></li>`).join('');
   document.querySelectorAll('[data-credential]').forEach(btn => btn.addEventListener('click', () => openCertModal(Number(btn.dataset.credential))));
