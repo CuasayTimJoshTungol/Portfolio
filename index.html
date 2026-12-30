@@ -50,8 +50,8 @@
 <script>
   (function() {
     try {
-      const t = localStorage.getItem('theme');
-      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      const t = localStorage.getItem('themePreference');
+      if (t === 'dark') {
         document.documentElement.classList.add('dark');
       }
     } catch (e) {}
@@ -3246,8 +3246,8 @@ const themeBtns = document.querySelectorAll('[data-theme-btn]');
 function applyTheme(theme, animate = true) {
   const html = document.documentElement;
   if (animate) { html.classList.add('theme-anim'); setTimeout(() => html.classList.remove('theme-anim'), 500); }
-  if (theme === 'dark') { html.classList.add('dark'); localStorage.setItem('theme', 'dark'); }
-  else { html.classList.remove('dark'); localStorage.setItem('theme', 'light'); }
+  if (theme === 'dark') { html.classList.add('dark'); localStorage.setItem('themePreference', 'dark'); }
+  else { html.classList.remove('dark'); localStorage.setItem('themePreference', 'light'); }
   themeBtns.forEach(b => b.classList.toggle('is-active', b.dataset.themeBtn === theme));
 }
 themeBtns.forEach(btn => btn.addEventListener('click', () => applyTheme(btn.dataset.themeBtn)));
